@@ -106,7 +106,9 @@
         app.innerHTML = `${naambalk}<div class="midden">
           <div class="kop" style="font-size:40px">Jouw buit</div>
           <div class="code">${esc(view.code)}</div>
-          <div class="regels" style="font-size:19px">${esc(view.tekst)}</div></div>`;
+          <div class="regels" style="font-size:19px">${esc(view.tekst)}</div>
+          ${view.open ? '<div class="groot goed">✓ Kistje open!</div>' : '<button class="knop" id="open" style="font-size:26px">KISTJE OPEN!</button><div style="opacity:.7;font-size:15px">Tik pas als je slot echt open is.</div>'}</div>`;
+        if (!view.open) document.getElementById('open').onclick = () => net.send({ t: 'open' });
         break;
     }
   }
