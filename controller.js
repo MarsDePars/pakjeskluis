@@ -1,4 +1,4 @@
-// Telefooncontroller voor De Kraak van de Pakjeskluis
+// Telefooncontroller voor CTA: Cousins Take Action
 (() => {
   'use strict';
   const app = document.getElementById('app');
@@ -7,7 +7,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   if (!kamer) {
-    app.innerHTML = '<div class="midden"><div class="kop" style="font-size:44px">De Pakjeskluis</div><div>Scan de QR-code om mee te doen.</div></div>';
+    app.innerHTML = '<div class="midden"><div class="kop" style="font-size:44px">CTA</div><div>Scan de QR-code om mee te doen.</div></div>';
     return;
   }
 
@@ -42,7 +42,7 @@
   function render(forceer = false) {
     if (!verbonden || !view) {
       viewSleutel = '';
-      app.innerHTML = `<div class="midden"><div class="kop" style="font-size:44px">De Pakjeskluis</div>
+      app.innerHTML = `<div class="midden"><div class="kop" style="font-size:44px">CTA</div>
         <div class="groot knipper">${esc(statusTekst)}</div>
         <div style="opacity:.7;font-size:15px">Zit je op dezelfde wifi als de laptop?</div></div>`;
       return;
@@ -53,7 +53,7 @@
     if (view.view === 'pad' && viewSleutel && JSON.parse(viewSleutel).view === 'pad' && !forceer) { viewSleutel = sleutel; return; }
     viewSleutel = sleutel;
     zetKleur(view.kleur);
-    const naambalk = view.naam ? `<div class="naambalk"><span>${esc(view.naam)}</span><span>${esc(view.rol)}</span></div>` : '';
+    const naambalk = view.naam ? `<div class="naambalk"><span>${esc(view.naam)}</span><span>${esc(view.rol || '')}</span></div>` : '';
 
     switch (view.view) {
       case 'kies':
@@ -61,15 +61,15 @@
           <div class="kop" style="font-size:40px">${esc(view.titel)}</div>
           <div class="groot" style="font-size:24px">Wie ben jij?</div>
           ${view.opties.map((o) => `<button class="knop" data-slot="${esc(o.slot)}" style="border-color:${esc(o.kleur)}" ${o.bezet ? 'disabled' : ''}>
-            Ik ben ${esc(o.naam)}<small>${o.bezet ? 'al bezet' : esc(o.rol)}</small></button>`).join('')}
+            Ik ben ${esc(o.naam)}${o.bezet ? '<small>al bezet</small>' : (o.rol ? `<small>${esc(o.rol)}</small>` : '')}</button>`).join('')}
           </div>`;
         app.querySelectorAll('[data-slot]').forEach((b) => b.addEventListener('click', () => { houWakker(); net.send({ t: 'claim', slot: b.dataset.slot }); }));
         break;
 
       case 'klaar':
         app.innerHTML = `${naambalk}<div class="midden">
-          <div class="kop" style="font-size:46px">Klaar voor de kraak?</div>
-          <div>Jij bent <b>${esc(view.rol)}</b> van de bende.</div>
+          <div class="kop" style="font-size:46px">Klaar voor actie?</div>
+          <div>Jij speelt als <b>${esc(view.naam)}</b>.</div>
           <button class="knop" id="klaar" style="font-size:30px">KLAAR!</button>
           <button class="knop" id="los" style="border-color:#666;font-size:16px;padding:10px">Oeps, ik ben iemand anders</button>
         </div>`;
@@ -115,7 +115,7 @@
 
   function bouwPad() {
     const helftTekst = view.helft === 'boven' ? 'Jij verdedigt de BOVENSTE helft' : view.helft === 'onder' ? 'Jij verdedigt de ONDERSTE helft' : 'Schuif je vinger omhoog en omlaag';
-    app.innerHTML = `<div class="naambalk"><span>${esc(view.naam)}</span><span>${esc(view.rol)}</span></div>
+    app.innerHTML = `<div class="naambalk"><span>${esc(view.naam)}</span><span>${esc(view.rol || '')}</span></div>
       <div id="pad"><div class="lijn" style="top:50%"></div><div class="uitleg">${helftTekst}</div></div>`;
     const pad = document.getElementById('pad'), lijn = pad.querySelector('.lijn');
     let laatst = 0, wacht = null, y = 0.5;
